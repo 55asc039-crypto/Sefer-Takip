@@ -1,20 +1,19 @@
-# Sefer Takip – Android APK
+# SEFER TAKİP (UFUK KARAAHMETOĞLU) — Android projesi
 
-Bu depo, çevrimdışı çalışan Sefer Takip Android uygulamasının kaynak kodudur.
+Bu proje, sağlanan çevrimdışı web uygulamasını Android WebView içinde çalıştırır. Uygulamanın HTML/JavaScript arayüzü ve yerel kayıt mantığı korunmuştur. İnternet izni tanımlanmamıştır.
 
 ## APK oluşturma
+1. Android Studio'yu açın.
+2. **Open** ile bu klasörü (`SeferTakipAndroid`) seçin.
+3. Gradle eşitlemesinin tamamlanmasını bekleyin (ilk açılışta Android Gradle Plugin indirilebilir).
+4. **Build > Build Bundle(s) / APK(s) > Build APK(s)** seçin.
+5. APK: `app/build/outputs/apk/debug/app-debug.apk`
 
-1. Bu klasördeki tüm dosyaları GitHub deposunun ana dizinine yükleyin. `.github/workflows/build-apk.yml` dosyasını ve `.github` klasörünü de yükleyin.
-2. GitHub deposunda **Actions** sekmesini açın.
-3. **Sefer Takip APK Oluştur** iş akışını seçin.
-4. **Run workflow** düğmesine basın.
-5. İşlem tamamlandığında sayfanın altındaki **Artifacts** bölümünden `Sefer-Takip-APK` dosyasını indirin.
-6. ZIP içindeki `Sefer-Takip.apk` dosyasını Android telefona kurun. İlk kurulumda tarayıcı/dosya yöneticisi için bilinmeyen uygulama yükleme izni gerekebilir.
+## Telefona kurma
+APK dosyasını telefona aktarın ve açın. Android, gerekirse bu kaynaktan uygulama yükleme izni ister.
 
-## Rapor dışa aktarma
-
-- **PDF / Yazdır:** Android'in sistem yazdırma ekranını açar. Buradan “PDF olarak kaydet” seçilebilir.
-- **JPG:** Raporu JPEG görüntüsü olarak üretir ve Android dosya kaydetme penceresiyle seçilen konuma kaydeder.
-- **Excel:** Gerçek `.xlsx` çalışma kitabı oluşturur; başlık satırı biçimlendirilmiştir ve ilk satır sabitlenmiştir.
-
-Rapor dosyaları cihazda seçilen konuma kaydedilir. Uygulama kayıtları ve rapor hesaplamaları cihazın yerel depolamasında çalışır; internet bağlantısı rapor üretmek için gerekmez.
+## Notlar
+- Minimum Android sürümü: Android 6.0 (API 23).
+- Uygulama internet bağlantısı olmadan açılır.
+- Veriler cihazın uygulama alanındaki WebView yerel depolamasında tutulur. Uygulamayı kaldırmak veya uygulama verilerini temizlemek kayıtları silebilir; uygulama içindeki yedekleme özelliğini düzenli kullanın.
+- Bu teslim Android Studio kaynak projesidir; bu ortamda Android SDK/Gradle derleyicisi bulunmadığından APK ikilisi üretilmemiştir.
